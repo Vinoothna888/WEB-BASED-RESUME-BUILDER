@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- 🔐 LOGIN PROTECTION -->
+    <script>
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <title>Resume Builder</title>
+
+    <!-- jsPDF and html2canvas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 20px;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .form-section {
+            width: 40%;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-section input,
+        .form-section textarea,
+        .form-section select {
+            width: 95%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button.primary {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        button.secondary {
+            background: #28a745;
+            color: white;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .resume-preview {
+            width: 60%;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            min-height: 800px;
+        }
+
+        .resume-preview h1 {
+            margin-bottom: 5px;
+        }
+
+        .resume-preview h3 {
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+
+        .resume-preview.template2 {
+            border-top: 15px solid #007bff;
+        }
+
+        .resume-preview.template2 h1 {
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ✅ LOGOUT BUTTON -->
+    <button onclick="logout()"
+        style="float:right; background:red; color:white; padding:10px; border:none; border-radius:5px;">
+        Logout
+    </button>
+
+    <h2>Interactive Resume Builder</h2>
+
+    <div class="container">
+
+        <!-- FORM SECTION -->
+        <div class="form-section">
+
+            <h3>Settings</h3>
+            <label>Template Style:</label>
+            <select id="templateSelect">
+                <option value="template1">Template 1: Minimalist</option>
+                <option value="template2">Template 2: Modern Professional</option>
+            </select>
+
+            <label>Resume Background Color:</label>
+            <input type="color" id="bgColor" value="#ffffff" style="height:40px; cursor:pointer;">
+
+            <h3>Personal Details</h3>
+            <input type="text" id="name" placeholder="Full Name">
+            <input type="text" id="jobTitle" placeholder="Job Title">
+            <input type="text" id="location" placeholder="Location">
+            <input type="text" id="phone" placeholder="Phone Number">
+            <input type="text" id="email" placeholder="Email">
+            <input type="text" id="linkedin" placeholder="LinkedIn URL">
+
+            <h3>Professional Summary</h3>
+            <textarea id="summary" rows="3"></textarea>
+
+            <h3>Skills</h3>
+            <textarea id="skills" rows="3"></textarea>
+
+            <h3>Projects</h3>
+            <textarea id="projects" rows="4"></textarea>
+
+            <h3>Certifications & Achievements</h3>
+            <textarea id="certifications" rows="4"></textarea>
+
+            <h3>Experience</h3>
+            <textarea id="experience" rows="5"></textarea>
+
+            <h3>Education</h3>
+            <textarea id="education" rows="3"></textarea>
+
+            <div class="button-group">
+                <button class="primary" onclick="generateResume()">Generate Resume</button>
+                <button class="primary" onclick="saveResume()" style="background:#10b981;">Save Resume</button>
+                <button class="secondary" onclick="downloadPDF()">Download PDF</button>
+            </div>
+
+        </div>
+
+        <!-- RESUME PREVIEW -->
+        <div class="resume-preview" id="resumePreview">
+            <h1>Your Name</h1>
+            <h3 id="previewTitle" style="color:#666; font-size:18px; border:none; margin-top:0;">Job Title</h3>
+            <p>Location | Phone</p>
+            <p>Email | LinkedIn</p>
+
+            <h3>PROFESSIONAL SUMMARY</h3>
+            <p>Summary will appear here.</p>
+
+            <h3>SKILLS</h3>
+            <p>Skills will appear here.</p>
+
+            <h3>PROJECTS</h3>
+            <p>Projects details here.</p>
+
+            <h3>CERTIFICATIONS & ACHIEVEMENTS</h3>
+            <p>Certifications will appear here.</p>
+
+            <h3>PROFESSIONAL EXPERIENCE</h3>
+            <p>Experience details here.</p>
+
+            <h3>EDUCATION</h3>
+            <p>Education details here.</p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- ✅ LOGOUT FUNCTION -->
+    <script>
+        function logout() {
+            localStorage.removeItem("isLoggedIn");
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+
+</html>

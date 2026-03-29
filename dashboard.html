@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Professional Dashboard - Resume Builder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f4f7fe;
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #fff;
+            padding: 20px 50px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            color: #1e293b;
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .user-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-greeting {
+            font-weight: 600;
+            color: #475569;
+            font-size: 15px;
+        }
+
+        .logout-btn {
+            background: #fee2e2;
+            color: #ef4444;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: #fecaca;
+            transform: translateY(-1px);
+        }
+
+        /* Container */
+        .container {
+            padding: 50px;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-header h1 {
+            margin: 0;
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .create-btn {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            padding: 16px 28px;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .create-btn:hover {
+            box-shadow: 0 15px 25px rgba(37, 99, 235, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Grid System */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        /* Resumes Section */
+        .resumes-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .resume-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 240px;
+        }
+
+        .resume-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .resume-card.create-new {
+            background: transparent;
+            border: 2px dashed #cbd5e1;
+            box-shadow: none;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .resume-card.create-new:hover {
+            border-color: #2563eb;
+            background: #ebf5ff;
+        }
+
+        .resume-card.create-new h3 {
+            color: #2563eb;
+            font-size: 40px;
+            margin: 0 0 10px 0;
+            font-weight: 400;
+        }
+
+        .resume-card.create-new p {
+            font-weight: 600;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .resume-card.saved {
+            border-top: 6px solid #10b981;
+        }
+
+        .resume-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .resume-card p {
+            color: #64748b;
+            font-size: 14px;
+            margin: 0 0 20px 0;
+            font-weight: 500;
+        }
+
+        .badge {
+            background: #dcfce7;
+            color: #166534;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+            border: 1px solid #bbf7d0;
+        }
+
+        .edit-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .edit-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ATS & Analytics Panel */
+        .analytics-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            border: 1px solid #f1f5f9;
+            height: 100%;
+        }
+
+        .analytics-panel h3 {
+            margin: 0 0 25px 0;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .ats-circle-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .ats-score {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(#10b981 85%, #e2e8f0 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+            position: relative;
+        }
+
+        .ats-score::after {
+            content: "";
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .ats-score span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .ats-details h4 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .ats-details p {
+            margin: 0;
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        /* Suggestions */
+        .suggestion-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .suggestion-item {
+            background: #fff8f1;
+            border-left: 4px solid #f97316;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #431407;
+        }
+
+        .suggestion-item.success {
+            background: #f0fdf4;
+            border-color: #22c55e;
+            color: #14532d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>Resume Builder</h2>
+        <div class="user-controls">
+            <span class="user-greeting" id="userDisplay">Welcome, User</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <div>
+                <h1>Dashboard</h1>
+                <p style="color: #64748b; margin: 5px 0 0 0; font-weight: 500;">Manage your resumes and AI insights</p>
+            </div>
+            <a href="index.html" class="create-btn">+ Create New Resume</a>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Resumes List -->
+            <div class="resumes-container">
+                <a href="index.html" class="resume-card create-new">
+                    <h3>+</h3>
+                    <p>Start a New Document</p>
+                </a>
+
+                <!-- Placeholder for saved resume -->
+                <div class="resume-card saved">
+                    <span class="badge">Primary Resume</span>
+                    <h3>Software Engineer Profile</h3>
+                    <p>Last edited: Just now</p>
+                    <a href="index.html" class="edit-link">Edit Document &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ATS Analytics Panel -->
+            <div class="analytics-panel">
+                <h3>Automated ATS Scan</h3>
+
+                <div class="ats-circle-wrapper">
+                    <div class="ats-score"><span>85%</span></div>
+                    <div class="ats-details">
+                        <h4>Excellent Profile</h4>
+                        <p>High chance of passing ATS parsers</p>
+                    </div>
+                </div>
+
+                <h4 style="margin: 0 0 15px 0; font-size: 15px; font-weight: 700;">AI Suggestions</h4>
+                <ul class="suggestion-list">
+                    <li class="suggestion-item">Add more quantifiable metrics to your recent work experience.</li>
+                    <li class="suggestion-item">Consider adding a "Docker" or "AWS" certification based on industry
+                        trends.</li>
+                    <li class="suggestion-item success">Great use of action verbs in your project descriptions!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let savedUser = localStorage.getItem("username");
+        if (!savedUser) {
+            window.location.href = "login.html";
+        } else {
+            document.getElementById("userDisplay").innerText = "Welcome, " + savedUser;
+        }
+
+        function logout() {
+            localStorage.removeItem("username");
+            localStorage.removeItem("useremail");
+            localStorage.removeItem("isLoggedIn");
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+
+</html>

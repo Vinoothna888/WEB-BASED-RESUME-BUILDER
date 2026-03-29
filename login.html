@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Authentication - Resume Builder</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* CARD */
+        .auth-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 380px;
+            text-align: center;
+        }
+
+        .auth-card.hidden {
+            display: none;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* INPUT */
+        .auth-card input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        /* BUTTON */
+        .auth-card button {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* LINKS */
+        .auth-links {
+            margin-top: 15px;
+        }
+
+        .auth-links a {
+            color: #2563eb;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- LOGIN -->
+    <div class="auth-card" id="loginForm">
+        <h2>Resume Builder</h2>
+        <p>Sign in to your account</p>
+
+        <form onsubmit="login(event)">
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="text" id="loginEmail" placeholder="Enter email">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="loginPass" placeholder="Enter password">
+            </div>
+
+            <button type="submit">Sign In</button>
+        </form>
+
+        <div class="auth-links">
+            <a onclick="showForm('forgotForm')">Forgot Password?</a><br><br>
+            Don't have an account? <a onclick="showForm('signupForm')">Sign up</a>
+        </div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="auth-card hidden" id="signupForm">
+        <h2>Create Account</h2>
+
+        <form onsubmit="signup(event)">
+            <input type="text" id="regName" placeholder="Name">
+            <input type="text" id="regEmail" placeholder="Email">
+            <input type="password" id="regPass" placeholder="Password">
+            <input type="password" id="regCPass" placeholder="Confirm Password">
+
+            <button type="submit">Sign Up</button>
+        </form>
+
+        <div class="auth-links">
+            Already have an account? <a onclick="showForm('loginForm')">Login</a>
+        </div>
+    </div>
+
+    <!-- FORGOT PASSWORD -->
+    <div class="auth-card hidden" id="forgotForm">
+        <h2>Forgot Password</h2>
+
+        <form onsubmit="sendOTP(event)">
+            <input type="text" id="forgotEmail" placeholder="Enter email">
+            <button type="submit">Send OTP</button>
+        </form>
+
+        <div class="auth-links">
+            <a onclick="showForm('loginForm')">← Back</a>
+        </div>
+    </div>
+
+    <!-- OTP -->
+    <div class="auth-card hidden" id="otpForm">
+        <h2>Enter OTP</h2>
+
+        <form onsubmit="verifyOTP(event)">
+            <input type="text" id="otpInput" placeholder="Enter 1234">
+            <button type="submit">Verify</button>
+        </form>
+    </div>
+
+    <!-- RESET -->
+    <div class="auth-card hidden" id="resetForm">
+        <h2>Reset Password</h2>
+
+        <form onsubmit="resetPassword(event)">
+            <input type="password" id="newPass" placeholder="New Password">
+            <input type="password" id="newCPass" placeholder="Confirm Password">
+            <button type="submit">Reset</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
